@@ -1,53 +1,84 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8" />
 <title>عيد ميلاد سلمى</title>
 <style>
-    body {
-        margin: 0;
-        padding: 0;
-        background: #fff5e6;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        overflow: hidden;
-        font-family: Arial, sans-serif;
-    }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #fff5e6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    position: relative;
+  }
 
-    /* حركة البطاقة */
-    .card {
-        opacity: 0;
-        transform: scale(0.8);
-        animation: showCard 1.5s ease forwards;
-        z-index: 10;
-        border-radius: 10px;
-        box-shadow: 0px 4px 20px rgba(0,0,0,0.2);
-        max-width: 90%;
-        height: auto;
+  /* حركة البطاقة */
+  .card {
+    opacity: 0;
+    transform: scale(0.8);
+    animation: showCard 1.5s ease forwards;
+    z-index: 10;
+    border-radius: 10px;
+    box-shadow: 0px 4px 20px rgba(0,0,0,0.2);
+    max-width: 90%;
+    height: auto;
+  }
+  @keyframes showCard {
+    to {
+      opacity: 1;
+      transform: scale(1);
     }
-    @keyframes showCard {
-        to {
-            opacity: 1;
-            transform: scale(1);
-        }
-    }
+  }
 
-    /* البالونات */
-    .balloon {
-        position: absolute;
-        bottom: -150px;
-        width: 60px;
-        height: 80px;
-        background-color: red;
-        border-radius: 50%;
-        animation: floatBalloon 6s ease-in infinite;
-    }
-    @keyframes floatBalloon {
-        0% { transform: translateY(0) rotate(0deg); }
-        100% { transform: translateY(-120vh) rotate(360deg); }
-    }
+  /* البالونات */
+  .balloon {
+    position: absolute;
+    bottom: -150px;
+    width: 60px;
+    height: 80px;
+    background-color: red;
+    border-radius: 50%;
+    animation: floatBalloon linear forwards;
+  }
+  @keyframes floatBalloon {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-120vh) rotate(360deg); }
+  }
+
+  /* القبعات */
+  .hat {
+    position: absolute;
+    bottom: -50px;
+    width: 50px;
+    height: 50px;
+    background: url('https://i.postimg.cc/jSfGYqRR/party-hat.png') no-repeat center/contain;
+    animation: floatHat linear forwards;
+  }
+  @keyframes floatHat {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-120vh) rotate(-360deg); }
+  }
+
+  /* الشرارات (confetti) */
+  .confetti {
+    position: absolute;
+    width: 8px;
+    height: 14px;
+    background-color: red;
+    opacity: 0.9;
+    top: -20px;
+    animation: fallConfetti linear forwards;
+    border-radius: 2px;
+  }
+  @keyframes fallConfetti {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
 </style>
 </head>
 <body>
@@ -56,117 +87,62 @@
 <img src="https://i.postimg.cc/3NvmKWBT/20250809-215101.jpg" alt="بطاقة عيد الميلاد" class="card">
 
 <!-- موسيقى -->
-<audio id="music" src="https://www.bensound.com/bensound-music/bensound-birthday.mp3"></audio>
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-birthday.mp3" loop></audio>
 
 <script>
-    // تشغيل الموسيقى بعد ظهور البطاقة
-    window.onload = () => {
-        setTimeout(() => {
-            document.getElementById("music").play().catch(()=>{});
-            startBalloons();
-        }, 1500);
-    };
+  window.onload = () => {
+    setTimeout(() => {
+      document.getElementById("music").play().catch(() => {});
+      startEffects();
+    }, 1500);
+  };
 
-    // إنشاء البالونات
-    function startBalloons() {
-        const colors = ["red", "blue", "green", "yellow", "pink", "orange", "purple"];
-        setInterval(() => {
-            const balloon = document.createElement("div");
-            balloon.classList.add("balloon");
-            balloon.style.left = Math.random() * 100 + "vw";
-            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-            balloon.style.animationDuration = (Math.random() * 3 + 5) + "s";
-            document.body.appendChild(balloon);
+  let balloonsInterval, hatsInterval, confettiInterval;
 
-            setTimeout(() => { balloon.remove(); }, 8000);
-        }, 500);
-    }
-</script>
+  function startEffects() {
+    const colors = ["red", "blue", "green", "yellow", "pink", "orange", "purple"];
+    
+    // بالونات
+    balloonsInterval = setInterval(() => {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      balloon.style.animationDuration = (Math.random() * 3 + 5) + "s";
+      document.body.appendChild(balloon);
+      setTimeout(() => balloon.remove(), 8000);
+    }, 500);
 
-</body>
-</html><!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<title>عيد ميلاد سلمى</title>
-<style>
-    body {
-        margin: 0;
-        padding: 0;
-        background: #fff5e6;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        overflow: hidden;
-        font-family: Arial, sans-serif;
-    }
+    // قبعات احتفال
+    hatsInterval = setInterval(() => {
+      const hat = document.createElement("div");
+      hat.classList.add("hat");
+      hat.style.left = Math.random() * 100 + "vw";
+      hat.style.animationDuration = (Math.random() * 3 + 5) + "s";
+      document.body.appendChild(hat);
+      setTimeout(() => hat.remove(), 8000);
+    }, 700);
 
-    /* حركة البطاقة */
-    .card {
-        opacity: 0;
-        transform: scale(0.8);
-        animation: showCard 1.5s ease forwards;
-        z-index: 10;
-        border-radius: 10px;
-        box-shadow: 0px 4px 20px rgba(0,0,0,0.2);
-        max-width: 90%;
-        height: auto;
-    }
-    @keyframes showCard {
-        to {
-            opacity: 1;
-            transform: scale(1);
-        }
-    }
+    // شرارات (confetti)
+    confettiInterval = setInterval(() => {
+      const confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.animationDuration = (Math.random() * 2 + 3) + "s";
+      confetti.style.width = (Math.random() * 6 + 4) + "px";
+      confetti.style.height = (Math.random() * 12 + 6) + "px";
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 5000);
+    }, 200);
 
-    /* البالونات */
-    .balloon {
-        position: absolute;
-        bottom: -150px;
-        width: 60px;
-        height: 80px;
-        background-color: red;
-        border-radius: 50%;
-        animation: floatBalloon 6s ease-in infinite;
-    }
-    @keyframes floatBalloon {
-        0% { transform: translateY(0) rotate(0deg); }
-        100% { transform: translateY(-120vh) rotate(360deg); }
-    }
-</style>
-</head>
-<body>
-
-<!-- البطاقة -->
-<img src="https://i.postimg.cc/3NvmKWBT/20250809-215101.jpg" alt="بطاقة عيد الميلاد" class="card">
-
-<!-- موسيقى -->
-<audio id="music" src="https://www.bensound.com/bensound-music/bensound-birthday.mp3"></audio>
-
-<script>
-    // تشغيل الموسيقى بعد ظهور البطاقة
-    window.onload = () => {
-        setTimeout(() => {
-            document.getElementById("music").play().catch(()=>{});
-            startBalloons();
-        }, 1500);
-    };
-
-    // إنشاء البالونات
-    function startBalloons() {
-        const colors = ["red", "blue", "green", "yellow", "pink", "orange", "purple"];
-        setInterval(() => {
-            const balloon = document.createElement("div");
-            balloon.classList.add("balloon");
-            balloon.style.left = Math.random() * 100 + "vw";
-            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-            balloon.style.animationDuration = (Math.random() * 3 + 5) + "s";
-            document.body.appendChild(balloon);
-
-            setTimeout(() => { balloon.remove(); }, 8000);
-        }, 500);
-    }
+    // بعد 10 ثواني وقف كل المؤثرات
+    setTimeout(() => {
+      clearInterval(balloonsInterval);
+      clearInterval(hatsInterval);
+      clearInterval(confettiInterval);
+    }, 10000);
+  }
 </script>
 
 </body>
